@@ -6,7 +6,7 @@ More about APDU: [good overview](https://www.blackhat.com/presentations/bh-usa-0
 
 ## Implemented APDUs:
 
-### 1. GET Skycoin public key:
+### 1. Get Skycoin public key:
 
 This command returns the public key for the given BIP44 path. After that you can check your skycoin address in `main menu -> settings -> address`.
 
@@ -30,3 +30,14 @@ This command returns the public key for the given BIP44 path. After that you can
 |---------------------------------------------------|-----------|
 | Public key                                        | 32        |
 
+### 2. Get signed public key:
+.....
+
+### 3. Get Skycoin address:
+.....
+
+### 4. Sign transaction:
+.....
+
+### 5. Get app version:
+.....
