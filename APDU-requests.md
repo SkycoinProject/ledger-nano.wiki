@@ -33,6 +33,26 @@ This command returns the public key for the given BIP44 path. After that you can
 ### 2. Get signed public key:
 This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html?highlight=signed#anti-tampering-with-attestation).
 
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
+|-------|--------|----------------------------------|------|------|------|
+|   A1  |  0x08  |                                  |      |      |      |
+
+- **Input data**
+
+| *Description*                                     | *Length*  |
+|---------------------------------------------------|-----------|
+| BIP44 address                                     | 5         |
+
+- **Output data**
+
+| *Description*                                     | *Length*  |
+|---------------------------------------------------|-----------|
+| Signed public key                                 | 32        |
+
 ### 3. Get Skycoin address:
 
 This command returns the skycoin address from your public key.
@@ -61,4 +81,19 @@ This command returns the skycoin address from your public key.
 .....
 
 ### 5. Get app version:
-.....
+This command returns the version of Ledger app.
+
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
+|-------|--------|----------------------------------|------|------|------|
+|   A1  |  0x01  |                                  |      |      |      |
+
+- **Output data**
+
+| *Description*                                     | *Length*  |
+|---------------------------------------------------|-----------|
+| App version                                       | 3         |
+
