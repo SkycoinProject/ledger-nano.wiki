@@ -31,7 +31,7 @@ This command returns the public key for the given BIP44 path. After that you can
 | Public key                                        | 32        |
 
 ### 2. Get signed public key:
-This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html?highlight=signed#anti-tampering-with-attestation).
+This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html#anti-tampering-with-attestation).
 
 ***Description***:
 
