@@ -1,6 +1,6 @@
 # APDU (Application Protocol Data Unit)
 
-In the Ledger app each command/response packet is called an APDU. The application is driven by a never-ending APDU interpretation loop called straight from the application main function.
+In the Ledger app, each command/response packet is called an APDU. The application is driven by a never-ending APDU interpretation loop called straight from the application main function.
 More about APDU: [good overview](https://www.blackhat.com/presentations/bh-usa-08/Buetler/BH_US_08_Buetler_SmartCard_APDU_Analysis_V1_0_2.pdf), [wiki page](https://en.wikipedia.org/wiki/Smart_card_application_protocol_data_unit), [ledger app structure and I/O](https://ledger.readthedocs.io/en/latest/userspace/application_structure.html) 
 
 
@@ -31,10 +31,31 @@ This command returns the public key for the given BIP44 path. After that you can
 | Public key                                        | 32        |
 
 ### 2. Get signed public key:
-.....
+This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html?highlight=signed#anti-tampering-with-attestation).
 
 ### 3. Get Skycoin address:
-.....
+
+This command returns the skycoin address from your public key.
+
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
+|-------|--------|----------------------------------|------|------|------|
+|   A1  |  0x02  |                                  |      |      |      |
+
+- **Input data**
+
+| *Description*                                     | *Length*  |
+|---------------------------------------------------|-----------|
+| BIP44 address                                     | 5         |
+
+- **Output data**
+
+| *Description*                                     | *Length*  |
+|---------------------------------------------------|-----------|
+| Address                                           | 36        |
 
 ### 4. Sign transaction:
 .....
