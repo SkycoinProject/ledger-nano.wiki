@@ -22,7 +22,7 @@ This command returns the public key for the given BIP44 path. After that you can
 
 | *Description*                                     | *Length*  |
 |---------------------------------------------------|-----------|
-| BIP44 address                                     | 5         |
+| BIP44 address                                     | 4         |
 
 - **Output data**
 
@@ -45,7 +45,7 @@ This command returns signed public key, so companion app can check, that Ledger 
 
 | *Description*                                     | *Length*  |
 |---------------------------------------------------|-----------|
-| BIP44 address                                     | 5         |
+| BIP44 address                                     | 4         |
 
 - **Output data**
 
@@ -69,7 +69,7 @@ This command returns the skycoin address from your public key.
 
 | *Description*                                     | *Length*  |
 |---------------------------------------------------|-----------|
-| BIP44 address                                     | 5         |
+| BIP44 address                                     | 4         |
 
 - **Output data**
 
