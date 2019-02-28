@@ -3,6 +3,16 @@
 In the Ledger app, each command/response packet is called an APDU. The application is driven by a never-ending APDU interpretation loop called straight from the application main function.
 More about APDU: [good overview](https://www.blackhat.com/presentations/bh-usa-08/Buetler/BH_US_08_Buetler_SmartCard_APDU_Analysis_V1_0_2.pdf), [wiki page](https://en.wikipedia.org/wiki/Smart_card_application_protocol_data_unit), [ledger app structure and I/O](https://ledger.readthedocs.io/en/latest/userspace/application_structure.html) 
 
+## BIP44 path
+For nearly every call you need to send BIP44 address, which consists of 5 levels, 4 bytes each.
+```(m / purpose / coin_type / account / change / address_index)```
+Purpose is always equal to 0x8000002C.
+Coin_type is always equal to (Skycoin don't registered their coin_type).
+You can use account different for your purpose, so you use just 0.
+As the address will be seen outside the wallet in Ledger app, so change has to be 0.
+For address_index you can just use 0.
+More about [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki).
+
 
 ## Implemented APDUs:
 
