@@ -5,7 +5,9 @@ More about APDU: [good overview](https://www.blackhat.com/presentations/bh-usa-0
 
 ## BIP44 path
 For nearly every call you need to send BIP44 address, which consists of 5 levels, 4 bytes each.
-```(m / purpose / coin_type / account / change / address_index)```
+```
+(m / purpose / coin_type / account / change / address_index)
+```
 Purpose is always equal to 0x8000002C.
 Coin_type is always equal to (Skycoin don't registered their coin_type).
 You can use account different for your purpose, so you use just 0.
