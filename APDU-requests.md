@@ -120,6 +120,10 @@ So, our request will have a format
 ```
 80020000148000002C8000037800000000000000000000000024
 ```
+From Ledger we will get
+```
+323536544632453176784a7831355779686567516f55795150424d31386e7264634a429000
+```
 And then after transforming bytes to the string we will get
 ```
 256TF2E1vxJx15WyhegQoUyQPBM18nrdcJB
