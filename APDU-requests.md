@@ -26,21 +26,21 @@ This command returns the public key for the given BIP44 path. After that you can
 
 - **Command**
 
-| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
-|-------|--------|----------------------------------|------|------|------|
-|   A1  |  0x04  |                                  |      |      |      |
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+|   A1  |  0x04  |      |      |      |      |
 
 - **Input data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| BIP44 address                                     | 20         |
+| *Description*    | *Length*  |
+|------------------|-----------|
+| BIP44 address    |    20     |
 
 - **Output data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| Public key                                        | 32        |
+| *Description* | *Length*  |
+|---------------|-----------|
+| Public key    |    32     |
 
 ### 2. Get signed public key:
 This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html#anti-tampering-with-attestation).
@@ -49,21 +49,21 @@ This command returns signed public key, so companion app can check, that Ledger 
 
 - **Command**
 
-| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
-|-------|--------|----------------------------------|------|------|------|
-|   A1  |  0x08  |                                  |      |      |      |
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+|   A1  |  0x08  |      |      |      |      |
 
 - **Input data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| BIP44 address                                     | 20        |
+| *Description*    | *Length*  |
+|------------------|-----------|
+| BIP44 address    |    20     |
 
 - **Output data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| Signed public key                                 | 32        |
+| *Description*     | *Length*  |
+|-------------------|-----------|
+| Signed public key |    32     |
 
 ### 3. Get Skycoin address:
 
@@ -73,21 +73,22 @@ This command returns the skycoin address from your public key.
 
 - **Command**
 
-| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
-|-------|--------|----------------------------------|------|------|------|
-|   A1  |  0x02  |                                  |      |      |      |
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+|   A1  |  0x02  |      |      |      |      |
 
 - **Input data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| BIP44 address                                     | 20        |
+
+| *Description*    | *Length*  |
+|------------------|-----------|
+| BIP44 address    |    20     |
 
 - **Output data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| Address                                           | 36        |
+| *Description* | *Length*  |
+|---------------|-----------|
+| Address       |    36     |
 
 ### 4. Sign transaction:
 .....
@@ -99,15 +100,15 @@ This command returns the version of Ledger app.
 
 - **Command**
 
-| *CLA* | *INS*  | *P1*                             | *P2* | *Lc* | *Le* |
-|-------|--------|----------------------------------|------|------|------|
-|   A1  |  0x01  |                                  |      |      |      |
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+|   A1  |  0x01  |      |      |      |      |
 
 - **Output data**
 
-| *Description*                                     | *Length*  |
-|---------------------------------------------------|-----------|
-| App version                                       | 3         |
+| *Description* | *Length* |
+|---------------|----------|
+| App version   |    3     |
 
 ## Example of ADPU call
 Let's get our Skycoin address from ADPU call using BIP44 path `8000002 / C80000378 / 00000000 / 00000000/ 00000000`
