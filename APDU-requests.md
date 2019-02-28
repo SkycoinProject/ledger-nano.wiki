@@ -109,3 +109,18 @@ This command returns the version of Ledger app.
 |---------------------------------------------------|-----------|
 | App version                                       | 3         |
 
+## Example of ADPU call
+Let's get our Skycoin address from ADPU call.
+CLA = 0x80
+INS = 0x02
+P1  = 0x00
+P2  = 0x00
+Lc  = 0x14
+Data Field = BIP44 path = 8000002 / C80000378 / 00000000 / 00000000/ 00000000
+Le  = 0x24
+So, our requst will have format
+```
+80020000148000002C8000037800000000000000000000000024
+```
+And then after transforming bytes to str we will get
+256TF2E1vxJx15WyhegQoUyQPBM18nrdcJB
