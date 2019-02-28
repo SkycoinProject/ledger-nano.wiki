@@ -5,8 +5,8 @@
 The application implements the APDU messages interface and UI to communicate with the Skycoin companion application. It covers the following functionalities:
 
 * Retrieve a public key and display Skycoin address given a BIP44 path
-* Retrieve a skycoin address (not implemented yet)
-* Retrieve a signed public key (not implemented yet)
+* Retrieve a skycoin address
+* Retrieve a signed public key
 * Sign a basic Skycoin transaction given a BIP44 path (not implemented yet)
 * Get application info(version)
 
