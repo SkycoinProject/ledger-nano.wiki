@@ -12,4 +12,6 @@ Transaction has next form:
 
 | *Length*  | *Type* | *Inner hash* | *Signatures per input* | *Input* | *Output* |
 |-----------|--------|--------------|------------------------|---------|-----------------------------------------------------|
-|     4     |   1    |      32      |           65           |    32   | 21(address) + 8(number of coins) + 8(number of hours)|
+|     4     |   1    |      32      | 64(signature) + 1(key recovery)           |    32   | 21(address) + 8(number of coins) + 8(number of hours)|
+
+Inner hash is SHA256 of the input and output
