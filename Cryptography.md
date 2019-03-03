@@ -7,3 +7,9 @@ Firstly, we need to find RIPMD160(SHA256(SHA256(public key))), which will be the
 
 After that, the address is transformed to base58.
 ## Signing transactions
+
+Transaction has next form:
+
+| *Length*  | *Type* | *Inner hash* | *Signatures per input* | *Input* | *Output* |
+|-----------|--------|--------------|------------------------|---------|-----------------------------------------------------|
+|     4     |   1    |      32      |           65           |    32   | 21(address) + 8(number of coins) + 8(number of hours)|
