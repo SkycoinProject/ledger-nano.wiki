@@ -65,6 +65,8 @@ This command returns signed public key, so companion app can check, that Ledger 
 |-------------------|-----------|
 | Signed public key |    65     |
 
+(more about signing [here](https://github.com/skycoin/ledger-nano/wiki/Cryptography))
+
 ### 3. Get Skycoin address:
 
 This command returns the skycoin address from your public key.
