@@ -4,7 +4,7 @@ In skycoin for all EC cryptography we are using secp256k1 curve. In general, sky
 ## Compressed public key
 Todo...
 
-## Generating address
+## Skycoin addresses and its generation
 The address is generated from the compressed public key. For the hashing, we are using SHA256 and RIPMD160, which are implemented in the Ledger SDK, as cx_ripemd160 and cx_sha256.
 
 Firstly, we need to find RIPMD160(SHA256(SHA256(public key))), which will be the first 20 bytes of address. Next, there is a version byte and 4 bytes of checksum. To find checksum, we need to find SHA256, of the previous 20 bytes and take first 4.
