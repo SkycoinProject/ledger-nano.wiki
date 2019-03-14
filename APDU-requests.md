@@ -63,7 +63,7 @@ This command returns signed public key, so companion app can check, that Ledger 
 
 | *Description*     | *Length*  |
 |-------------------|-----------|
-| Signed public key |    32     |
+| Signed public key |    65     |
 
 ### 3. Get Skycoin address:
 
