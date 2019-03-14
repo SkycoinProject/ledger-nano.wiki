@@ -1,4 +1,8 @@
 ## Keypair generation
+In skycoin for all EC cryptography we are using secp256k1 curve. In general, skycoin cryptography is very close to bitcoin, so you can read more [here](https://davidederosa.com/basic-blockchain-programming/elliptic-curve-keys) or [here](https://bitcoin.stackexchange.com/questions/21907/what-does-the-curve-used-in-bitcoin-secp256k1-look-like). To generate keypair we use `cx_ecfp_init_public_key` function from the ledger SDK.
+
+## Compressed public key
+Todo...
 
 ## Generating address
 The address is generated from the compressed public key. For the hashing, we are using SHA256 and RIPMD160, which are implemented in the Ledger SDK, as cx_ripemd160 and cx_sha256.
@@ -6,6 +10,46 @@ The address is generated from the compressed public key. For the hashing, we are
 Firstly, we need to find RIPMD160(SHA256(SHA256(public key))), which will be the first 20 bytes of address. Next, there is a version byte and 4 bytes of checksum. To find checksum, we need to find SHA256, of the previous 20 bytes and take first 4.
 
 After that, the address is transformed to base58.
+
+## Signature
+A digital signature is a mathematical technique used to validate the authenticity and integrity of a message, software or digital document. The digital equivalent of a handwritten signature or stamped seal, a digital signature offers far more inherent security, and it is intended to solve the problem of tampering and impersonation in digital communications.
+
+In ledger we are using it, for example, to sign(authorize) transaction and as the result send money form one wallet(account) to another. So, the blockchain will know that the transaction was made exactly by the owner of a wallet and can confirm it.
+
+We are using the **[Elliptic Curve Digital Signature Algorithm (ECDSA)](https://en.wikipedia.org/wiki/Elliptic_Curve_Digital_Signature_Algorithm)** to work with signatures/signing. [More about it](https://en.bitcoin.it/wiki/Elliptic_Curve_Digital_Signature_Algorithm)
+
+But there is a problem with ledger SDK, which provides a functionality to work with signatures - `cx_ecdsa_sign`. This function returns a signature in **DER** format, which *is not* compatible with skycoin.
+
+DER format consists of:
+* DER encoded signature data, consisting of:
+  * 1-byte type 0x30 "Compound object" (the tuple of (R,S) values)
+  * 1-byte length of the compound object
+* The signature's R value, consisting of:
+  * 1-byte type 0x02 "Integer"
+  * 1-byte length of the integer
+  * variable-length R value's bytes
+* The signature's S value, consisting of:
+  * 1-byte type 0x02 "Integer"
+  * 1-byte length of the integer
+  * variable-length S value's bytes 
+
+**NOTE**: in practice the length of R and S in DER representation can be bigger then 32bytes, but you can just skip first bytes(they would be zeros). [More about it](https://bitcoin.stackexchange.com/questions/77191/what-is-the-maximum-size-of-a-der-encoded-ecdsa-signature)
+
+To use this signature inside skycoin we have to transform it to the following format: `R + S + recovery byte`
+**R** and **S** value we can easily take from DER signature format. Length of R and S is 32 bytes, so the general size of a signature will be 65 bytes.
+
+Recovery byte(recovery id) - special byte, which is needed to recover the public key from a signature. More info: [1](https://bitcoin.stackexchange.com/questions/83035/how-to-determine-first-byte-recovery-id-for-signatures-message-signing), [2](https://www.reddit.com/r/crypto/comments/6gcypt/how_do_you_determine_a_recovery_id_for_ecdsa/)
+
+To compute it:
+1. Let, `RecId = 0`
+2. `RecId = (if R.Y.IsEven then 0 else 1)`
+3. `RecId += if(R.X > curve.N) then 2 else 0)`
+
+So, theoretically it can take values 0, 1, 2 or 3. Although, in practice we've tested 10k+ signature(with different keypairs) and did not get the value higher than 1
+
+## Signed public key
+In the real world, we assume that any channel could be insecure, so even if you got the public key from someone you are not 100% sure that it was not compromised. To avoid such situation we have a signed public key, which gives you the ability to check whether the received public key is reliable. (also check [this](https://github.com/skycoin/ledger-nano/wiki/APDU-requests#2-get-signed-public-key))   
+
 ## Signing transactions
 
 Transaction has next form:
