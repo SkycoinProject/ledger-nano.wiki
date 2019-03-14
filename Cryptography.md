@@ -34,6 +34,7 @@ DER format consists of:
   * variable-length S value's bytes 
 
 **NOTE**: in practice the length of R and S in DER representation can be bigger then 32bytes, but you can just skip first bytes(they would be zeros). [More about it](https://bitcoin.stackexchange.com/questions/77191/what-is-the-maximum-size-of-a-der-encoded-ecdsa-signature)
+**NOTE**: DER(common term) and TLV(used in the ledger SDK documentation) means and are the same thing
 
 To use this signature inside skycoin we have to transform it to the following format: `R + S + recovery byte`
 **R** and **S** value we can easily take from DER signature format. Length of R and S is 32 bytes, so the general size of a signature will be 65 bytes.
