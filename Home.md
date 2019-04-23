@@ -7,7 +7,7 @@ The application implements the APDU messages interface and UI to communicate wit
 * Retrieve a public key and display Skycoin address given a BIP44 path
 * Retrieve a skycoin address
 * Retrieve a signed public key
-* Sign a basic Skycoin transaction given a BIP44 path (not implemented yet)
+* Sign a basic Skycoin transaction given a BIP44 path
 * Get application info(version)
 
 
