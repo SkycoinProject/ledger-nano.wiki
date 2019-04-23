@@ -71,6 +71,8 @@ This command returns signed public key, so companion app can check, that Ledger 
 
 This command returns the skycoin address from your public key.
 
+**Important:** it will also store the BIP44 path to the memory 
+
 ***Description***:
 
 - **Command**
@@ -80,7 +82,6 @@ This command returns the skycoin address from your public key.
 |   A1  |  0x02  |      |      |      |      |
 
 - **Input data**
-
 
 | *Description*    | *Length*  |
 |------------------|-----------|
@@ -92,8 +93,44 @@ This command returns the skycoin address from your public key.
 |---------------|-----------|
 | Address       |    36     |
 
+
 ### 4. Sign transaction:
-.....
+This command gets a raw transaction as an input data and returns a signed transaction (which is ready to be broadcasted throughout the blockchain)
+
+**Important:** we do not send BIP44 path here so you need to call "Get Skycoin Address" firstly, so the path will be stored and could be used for signing
+
+***Description***:
+
+- **Command**
+
+| *CLA* | *INS*  | *P1* | *P2* | *Lc* | *Le* |
+|-------|--------|------|------|------|------|
+|   A1  |  0x10  |      |      |      |      |
+
+- **Input data**
+
+| *Description*    | *Length*      |
+|------------------|---------------|
+| Length           |    4          |
+| Type             |    1          |
+| InnerHash        |    32         |
+| SigsNum          |    4          |
+| Sigs per input   | 64(signature) + 1(key recovery)  |
+| Input num        |    4          |
+| Input*           |    32         |
+| Ouput num        |    4          |
+| Ouput*           |    32         |
+
+- **Output data**
+
+| *Description* | *Length*  |
+|---------------|-----------|
+| Inner Hash    |    32     |
+| Signed input* |    65     |
+
+Note: "*" - array of such objects
+
+Check python scripts: [generating_txn.py](https://github.com/skycoin/ledger-nano/blob/sign_transaction/scripts/generating_txn.py) and [sign_transaction.py](https://github.com/skycoin/ledger-nano/blob/sign_transaction/scripts/sign_transaction.py) to get more understanding of how transaction should be sended and then how to receive its signature
 
 ### 5. Get app version:
 This command returns the version of Ledger app.
