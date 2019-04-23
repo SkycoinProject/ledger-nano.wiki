@@ -128,6 +128,8 @@ This command gets a raw transaction as an input data and returns a signed transa
 | Inner Hash    |    32     |
 | Signed input* |    65     |
 
+If signing process will be cancelled, then you will get **0x6B0** as an error status code
+
 Note: "*" - array of such objects
 
 Check python scripts: [generating_txn.py](https://github.com/skycoin/ledger-nano/blob/sign_transaction/scripts/generating_txn.py) and [sign_transaction.py](https://github.com/skycoin/ledger-nano/blob/sign_transaction/scripts/sign_transaction.py) to get more understanding of how transaction should be sended and then how to receive its signature
