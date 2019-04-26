@@ -9,7 +9,7 @@ For nearly every call you need to send BIP44 address, which consists of 5 levels
 (m / purpose / coin_type / account / change / address_index)
 ```
 Purpose is always equal to 0x8000002C.
-Coin_type is always equal to (Skycoin don't registered their coin_type).
+Coin_type is always equal to (Skycoin doesn't register their coin_type).
 You can use account different for your purpose, so you use just 0.
 As the address will be seen outside the wallet in Ledger app, so change has to be 0.
 For address_index you can just use 0.
@@ -20,7 +20,7 @@ More about [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawik
 
 ### 1. Get Skycoin public key:
 
-This command returns the public key for the given BIP44 path. After that you can check your skycoin address in `main menu -> settings -> address`.
+This command returns the compressed public key for the given BIP44 path. After that you can check your skycoin address in `main menu -> settings -> address`.
 
 ***Description***:
 
@@ -40,7 +40,7 @@ This command returns the public key for the given BIP44 path. After that you can
 
 | *Description* | *Length*  |
 |---------------|-----------|
-| Public key    |    32     |
+| Public key    |    33     |
 
 ### 2. Get signed public key:
 This command returns signed public key, so companion app can check, that Ledger device is genuine. More details on [Ledger documentation](https://ledger.readthedocs.io/en/latest/bolos/features.html#anti-tampering-with-attestation).
@@ -111,15 +111,11 @@ This command gets a raw transaction as an input data and returns a signed transa
 
 | *Description*    | *Length*      |
 |------------------|---------------|
-| Length           |    4          |
-| Type             |    1          |
-| InnerHash        |    32         |
-| SigsNum          |    4          |
-| Sigs per input   | 64(signature) + 1(key recovery)  |
 | Input num        |    4          |
 | Input*           |    32         |
+| Address index    |    4          |
 | Ouput num        |    4          |
-| Ouput*           |    32         |
+| Ouput*           |    37         |
 
 - **Output data**
 
@@ -128,7 +124,9 @@ This command gets a raw transaction as an input data and returns a signed transa
 | Inner Hash    |    32     |
 | Signed input* |    65     |
 
-If signing process will be cancelled, then you will get **0x6B0** as an error status code
+According to BIP44 standard, you can use different accounts and address indexes and each of them has another public key, so inputs related to different paths should be signed with different public keys. Also, BIP44 says, that one transaction should have addresses only from on account, so for each input, we need to know only new address index. But Ledger should know the account index, so *before signing transactions, you should use getPublicKey or getAddress*.
+  
+If signing process will be canceled, then you will get **0x6B0** as an error status code
 
 Note: "*" - array of such objects
 
