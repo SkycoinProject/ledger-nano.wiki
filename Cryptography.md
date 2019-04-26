@@ -63,4 +63,4 @@ The raw skycoin transaction has next form:
 Inner hash is SHA256 of the input and output
 Signature is signed inner hash + input
 
-As to find signatures, we need to know inner hash, so while getting data using APDU calls, we are firstly calculating inner hash using forwarding, so we don't need to save data in memory. But as for signatures, we need as well inputs, so we need to save them in memory (but not outputs). After th
+As to find signatures, we need to know inner hash, so while getting data using APDU calls, we are firstly calculating inner hash using forwarding, so we don't need to save data in memory. But as for signatures, we need as well inputs, so we need to save them in memory (but not outputs). After jointing inner_hash with inputs, they are signing as mentioned [here](https://github.com/skycoin/ledger-nano/wiki/Cryptography#signature)
