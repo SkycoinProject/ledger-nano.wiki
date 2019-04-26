@@ -2,7 +2,7 @@
 In skycoin for all EC cryptography we are using secp256k1 curve. In general, skycoin cryptography is very close to bitcoin, so you can read more [here](https://davidederosa.com/basic-blockchain-programming/elliptic-curve-keys) or [here](https://bitcoin.stackexchange.com/questions/21907/what-does-the-curve-used-in-bitcoin-secp256k1-look-like). To generate keypair we use `cx_ecfp_init_public_key` function from the ledger SDK.
 
 ## Compressed public key
-Todo...
+[img](https://hsto.org/files/793/2f2/f69/7932f2f69859427db1e43da99384dba0.png)
 
 ## Skycoin addresses and its generation
 The address is generated from the compressed public key. For the hashing, we are using SHA256 and RIPMD160, which are implemented in the Ledger SDK, as cx_ripemd160 and cx_sha256.
@@ -63,4 +63,4 @@ The raw skycoin transaction has next form:
 Inner hash is SHA256 of the input and output
 Signature is signed inner hash + input
 
-As to find signatures, we need to know inner hash, so while getting data using APDU calls, we are firstly calculating inner hash using forwarding, so we don't need to save data in memory. But as for signatures, we need as well inputs, so we need to save them in memory (but not outputs). After jointing inner_hash with inputs, they are signing as mentioned [here](https://github.com/skycoin/ledger-nano/wiki/Cryptography#signature)
+As to find signatures, we need to know inner hash, so while getting data using APDU calls, we are firstly calculating inner hash using forwarding, so we don't need to save data in memory. But as for signatures, we need as well inputs, so we need to save them in memory (but not outputs). After jointing inner_hash with inputs, they are signing as mentioned [here](https://github.com/skycoin/ledger-nano/wiki/Cryptography#signature).
