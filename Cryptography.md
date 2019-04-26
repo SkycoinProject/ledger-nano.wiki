@@ -2,7 +2,7 @@
 In skycoin for all EC cryptography we are using secp256k1 curve. In general, skycoin cryptography is very close to bitcoin, so you can read more [here](https://davidederosa.com/basic-blockchain-programming/elliptic-curve-keys) or [here](https://bitcoin.stackexchange.com/questions/21907/what-does-the-curve-used-in-bitcoin-secp256k1-look-like). To generate keypair we use `cx_ecfp_init_public_key` function from the ledger SDK.
 
 ## Compressed public key
-[img](https://hsto.org/files/793/2f2/f69/7932f2f69859427db1e43da99384dba0.png)
+![img](https://hsto.org/files/793/2f2/f69/7932f2f69859427db1e43da99384dba0.png)
 
 ## Skycoin addresses and its generation
 The address is generated from the compressed public key. For the hashing, we are using SHA256 and RIPMD160, which are implemented in the Ledger SDK, as cx_ripemd160 and cx_sha256.
