@@ -54,10 +54,13 @@ In the real world, we assume that any channel could be insecure, so even if you 
 
 ## Signing transactions
 
-Transaction has next form:
+The raw skycoin transaction has next form:
 
 | *Length*  | *Type* | *Inner hash* | *Sigs num* | *Sigs per input* | *Input num* | *Input* | *Output num* |*Output* |
 |-----------|--------|--------------|------------|------------------|-------------|---------|--------------|---------|
 | 4 | 1 | 32 | 4 | 64 (signature) + 1 (key recovery) | 4 | 32 | 4 | 21 (address) + 8 (num of coins) + 8 (num of hours) |
 
 Inner hash is SHA256 of the input and output
+Signature is signed inner hash + input
+
+As to find signatures, we need to know inner hash, so while getting data using APDU calls, we are firstly calculating inner hash using forwarding, so we don't need to save data in memory. But as for signatures, we need as well inputs, so we need to save them in memory (but not outputs). After th
